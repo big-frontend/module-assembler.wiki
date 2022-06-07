@@ -22,3 +22,7 @@
 |------------ | ------------- | -------------|       
 |组件化 |      编译时 |     aar/jar|
 |插件化 |      运行时 |     apk/dex|
+
+
+Andromeda/ARouter/WMRouter
+DDComponentForAndroid/ModularizationArchitecture
