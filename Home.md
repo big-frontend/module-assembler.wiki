@@ -6,7 +6,7 @@
 
 ### 能力
 声明了一些名词解释，我们来看看bundles assembler能提供怎么样的能力：
-- 🚀 bundle多种加载：instant 、delay 、lazy 三种加载
+- 🚀 bundle多种加载：instant 、delay 、lazy 三种加载，大大提高构建速度/启动速度/内存占用等指标
 - 📱 业务模块通讯IBC：自研IBC代码量少易使用
 - ⌨️ 模块选择器：高效便捷的idea交互插件，让你像罗老师一样管理自己的各个小模块
 
