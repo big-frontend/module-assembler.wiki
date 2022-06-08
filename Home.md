@@ -10,16 +10,38 @@
 - 📱 业务模块通讯IBC：自研IBC代码量少易使用
 - ⌨️ 模块选择器：高效便捷的idea交互插件，让你像罗老师一样管理自己的各个小模块
 
-### 实现原理
+### 技术方案对比
+既然网上零零散散有一些关于组件化与插件化的项目，但是却没有做相应的融合，以在编译时与运行时最大化模块的收益，那么bundles-assembler就是来解决这个问题。
+
+|框架| JIMU|bundles-assembler
+|---|---|---|
+工程脚手架 |×|√
+模块选择idea插件| ×|√
+模块加载| 支持立即加载|支持立即/延迟/懒加载
+模块发布|支持组件|支持组件/插件
+支持多种路由库|√|√
+
+|框架通信库|Andromeda|ModularizationArchitecture|ARouter|WMRouter|IBC
+|---|---|---|---|---|---|
+...|...|...|...|...|...
+
+### 原理
 对于bundle的加载方式有如下三种：
 - bundle立即加载(instant load)
 - bundle延迟加载(delay load)
 - bundle懒加载(lazy load)
 
-先来说说立即加载，通过dexbuilder在编译期间将aar/jar的dex整合到app的dex中，然后经过art加载执行。
-再来说说延迟加载 与 懒加载 ，两者的区别在于，前者会在MQ处于idle或者 draw end的阶段进行加载，不与界面的初始绘制抢夺cpu，后者使用时才会进行加载。两者的共同点都是利用了插件化的技术实现，经由apkbuilder打包为apk，在安装加载时，会被extra出dex被ClassLoader加载 或者 直接被LoaderApk加载。
-
+回顾一下插件化与组件化
 | 解耦的方式| 构建/执行  | 打包方式|
 |------------ | ------------- | -------------|       
 |组件化 |      编译时 |     aar/jar|
 |插件化 |      运行时 |     apk/dex|
+
+先来说说立即加载，通过dexbuilder在编译期间将aar/jar的dex整合到app的dex中，然后经过art加载执行。
+再来说说延迟加载 与 懒加载 ，两者的区别在于，前者会在MQ处于idle或者 draw end的阶段进行加载，不与界面的初始绘制抢夺cpu，后者使用时才会进行加载。两者的共同点都是利用了插件化的技术实现，经由apkbuilder打包为apk，在安装加载时，会被extra出dex被ClassLoader加载 或者 直接被LoaderApk加载。
+
+
+
+
+
+
