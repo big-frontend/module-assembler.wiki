@@ -22,7 +22,7 @@
 模块加载| 支持立即加载|支持立即/延迟/懒加载
 模块发布|支持组件|支持组件/插件
 支持多种路由库|√|√
-app集成方式|jar/aar/source静态集成|jar/aar/source/apk 动静结合集成
+app集成方式|jar/aar/source静态集成|jar/aar/source/apk 动静结合自动化集成，无需人工干预
 
 |框架通信库|Andromeda|ModularizationArchitecture|ARouter|WMRouter|IBC
 |---|---|---|---|---|---|
