@@ -1,26 +1,25 @@
 > bundles assembler 是一款编排bundle以此获取 构建速度/启动速度/内存占用/包体积 最大收益的项目
 
-先定义一下bundle和foundation,bundle是依附于app framework的native bundle(静态组件，动态插件)、flutter bundle(被限制的动态插件)、react native bundle(动态插件)、hybrid bundle(动态插件)，有些bundle具有动态性能被app framework动态加载；foundation是赋予上层能力的基础服务，更像是一些用来快速开发页面的toolkits，比如网络、存储、图像、音视频都是foundation。bundle之间相互解耦，bundle之间的通信主要有两种页面路由和rpc。
+先定义一下bundle和foundation,bundle是依附于app framework的native bundle、flutter bundle、react native bundle、hybrid bundle，有些bundle具有动态性能被app framework动态加载；foundation是赋予上层能力的基础服务，更像是一些用来快速开发页面的toolkits，比如网络、存储、图像、音视频都是foundation。bundle之间相互解耦，bundle之间的通信主要有两种页面路由和rpc。
 
 ![architecture](https://github.com/JamesfChen/bundles-assembler/blob/main/b/art/architecture.png)
 
 ### 能力
 声明了一些名词解释，我们来看看bundles assembler能提供怎么样的能力：
-- 🚀 bundle多种加载：instant 、delay 、lazy 三种加载，大大优化构建速度/启动速度/内存占用等指标
-- 📱 业务模块通讯IBC：自研IBC代码量少易使用
+- 🚀 bundle多种加载方式：根据业务模块的重要性，可选择instant 、delay 、lazy 三种加载方式来优化构建速度/启动速度/内存占用等指标
+- 📱 业务模块通讯IBC：自研IBC代码量少且容易使用
 - ⌨️ 模块选择器：高效便捷的idea交互插件，让你像罗老师一样管理自己的各个小模块
-- 组件仓库：提供免费的JamesfChen Snapshots(useJamesfChenSnapshots=true)，让你免去费时费力搭建组件maven
-- 📚高效工程化脚本：使用命令行轻松完成模板创建，项目脚手架初始化
+- 免费maven仓库：提供免费的JamesfChen Snapshots(gradle.property文件 useJamesfChenSnapshots=true)，让你免去费时费力搭建组件maven
+- 📚高效工程化脚本：使用命令行轻松完成模板创建，项目脚手架初始化等工作
 
 ### 技术方案对比
-既然网上零零散散有一些关于组件化与插件化的项目，但是却没有做相应的融合，以在编译时与运行时最大化模块的收益，那么bundles-assembler就是来解决这个问题。
 
 |框架| JIMU|bundles-assembler
 |---|---|---|
 工程脚手架 |×|√
 模块选择idea插件| ×|√
 模块加载| 支持立即加载|支持立即/延迟/懒加载
-模块发布|支持组件|支持组件/插件
+模块发布|支持静态模块|支持静态模块/动态模块
 支持多种路由库|√|√
 app集成方式|jar/aar/source静态集成|jar/aar/source/apk 动静结合集成
 
