@@ -1,7 +1,7 @@
 # To be Architect
 > 驽马十驾功在不舍
 
-> bundles assembler 是一款编排bundle以此获取 构建速度/启动速度/内存占用/包体积 最大收益的项目
+> module assembler 是一款编排module以此获取 构建速度/启动速度/内存占用/包体积 最大收益的项目
 
 先定义一下bundle和foundation,bundle是依附于app framework的native bundle、flutter bundle、react native bundle、hybrid bundle，有些bundle具有动态性能被app framework动态加载；foundation是赋予上层能力的基础服务，更像是一些用来快速开发页面的toolkits，比如网络、存储、图像、音视频都是foundation。bundle之间相互解耦，bundle之间的通信主要有两种页面路由和rpc。
 
